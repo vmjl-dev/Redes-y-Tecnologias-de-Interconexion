@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redes y Servicios de Interconexion (Informe V)</title>
+ <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div>Victor Jerez, V28001871</div>
+    <div>28 de Noviembre de 2025</div>
+  </header>
+
+  <h1>Redes y Servicios de Interconexion (Informe V)</h1>
+
+  <nav>
+    <ul>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#redes">Redes aplicadas al teleproceso</a></li>
+      <li><a href="#servicios">Servicios de interconexión</a></li>
+      <li><a href="#acceso">Acceso remoto</a></li>
+      <li><a href="#ejemplos">Ejemplos prácticos</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="introduccion">
+      <h2>📖 Introducción</h2>
+      <p>El teleproceso integra terminales y sistemas distribuidos para procesar datos en tiempo real desde ubicaciones remotas. Su efectividad depende de redes fiables y servicios de interconexión que garanticen interoperabilidad, seguridad, calidad de servicio y continuidad operativa. En el ámbito universitario y profesional, comprender la arquitectura de red, los protocolos y los servicios habilitantes es clave para diseñar soluciones robustas de acceso remoto y teletrabajo.</p>
+      <div class="callout">
+        <strong>Objetivo del informe:</strong> describir las redes y servicios que habilitan el teleproceso y el acceso remoto, sus componentes, buenas prácticas y aplicaciones concretas.
+      </div>
+    </section>
+
+    <section id="redes">
+      <h2>🌐 Redes aplicadas al teleproceso</h2>
+      <p>Las redes aportan el medio físico y lógico para transportar datos entre nodos de teleproceso. Su selección se guía por alcance, capacidad, latencia, confiabilidad y seguridad.</p>
+
+      <h3>Clasificación por alcance y medio</h3>
+      <ul>
+        <li><strong>LAN (Local Area Network):</strong> redes de campus o edificios; típicamente Ethernet sobre cobre y fibra; soporte de <span class="kbd">VLAN</span> para segmentación lógica y control de broadcast.</li>
+        <li><strong>MAN (Metropolitan):</strong> enlaza múltiples sedes urbanas con enlaces de fibra oscura o servicios metropolitanos (Carrier Ethernet).</li>
+        <li><strong>WAN (Wide Area Network):</strong> interconecta sedes a nivel regional o internacional; emplea <span class="kbd">MPLS</span>, <span class="kbd">SD-WAN</span> y túneles VPN sobre Internet o enlaces dedicados.</li>
+        <li><strong>Medios físicos:</strong> cobre (Cat5e/Cat6), fibra óptica (SM/MM) para alta capacidad, radioenlaces PTP, LTE/5G y enlaces satelitales para zonas remotas.</li>
+      </ul>
+
+      <h3>Capas y protocolos relevantes</h3>
+      <ul>
+        <li><strong>Capa de enlace:</strong> Ethernet, 802.1Q (VLAN), 802.1p (priorización), LACP (agregación de enlaces).</li>
+        <li><strong>Capa de red:</strong> IPv4/IPv6, enrutamiento (OSPF, BGP), NAT y políticas de segmentación.</li>
+        <li><strong>Transporte:</strong> TCP para fiabilidad, UDP para baja latencia (voz/video), con control de congestión y configuración de puertos.</li>
+        <li><strong>Aplicación:</strong> servicios como HTTP(S), SSH, RDP, SMB/NFS, y bases de datos (PostgreSQL, MySQL) sobre TLS.</li>
+      </ul>
+
+      <h3>Calidad de servicio y desempeño</h3>
+      <ul>
+        <li><strong>QoS:</strong> clasificación y marcado (<span class="kbd">DSCP</span>), colas y shaping para priorizar tráfico crítico (transacciones, voz IP) frente a tráfico best-effort.</li>
+        <li><strong>Latencia, jitter y pérdida:</strong> métricas esenciales para teleproceso en tiempo real; mitigables con rutas óptimas, buffers adecuados y control de congestión.</li>
+        <li><strong>Alta disponibilidad:</strong> redundancia de enlaces (dual-homing), protocolos de failover (VRRP/HSRP) y balanceo de carga.</li>
+      </ul>
+
+      <h3>Tecnologías de interconexión avanzadas</h3>
+      <ul>
+        <li><strong>MPLS:</strong> transporte con ingeniería de tráfico y clases de servicio para garantizar SLAs entre sedes.</li>
+        <li><strong>SD-WAN:</strong> orquesta múltiples transportes (Internet, LTE, MPLS) con políticas dinámicas, cifrado y visibilidad end-to-end.</li>
+        <li><strong>Segmentación:</strong> microsegmentación con ACLs y <span class="kbd">VXLAN</span> para dominios multi-tenant y seguridad por zonas.</li>
+      </ul>
+    </section>
+
+    <section id="servicios">
+      <h2>🔌 Servicios de interconexión</h2>
+      <p>Los servicios habilitan el uso seguro y coordinado de la red por aplicaciones y usuarios, asegurando acceso, integridad, disponibilidad y compatibilidad.</p>
+
+      <h3>Servicios de datos</h3>
+      <ul>
+        <li><strong>Acceso a bases distribuidas:</strong> replicación síncrona/asíncrona, sharding y caché para minimizar latencia inter-sede.</li>
+        <li><strong>Sincronización y mensajería:</strong> colas y buses (<span class="kbd">MQTT</span>, <span class="kbd">AMQP</span>, Kafka) para flujos de eventos en tiempo real.</li>
+        <li><strong>Almacenamiento remoto:</strong> SMB/CIFS, NFS, iSCSI, y gateways S3 con políticas de versionado y cifrado.</li>
+      </ul>
+
+      <h3>Servicios de integración</h3>
+      <ul>
+        <li><strong>Middleware:</strong> ESB/API gateways para integrar aplicaciones heterogéneas y exponer servicios seguros.</li>
+        <li><strong>Directorio y federación:</strong> LDAP/Active Directory, <span class="kbd">SAML</span>/<span class="kbd">OIDC</span> para autenticación federada entre sedes y servicios cloud.</li>
+        <li><strong>Automatización:</strong> aprovisionamiento (IaC), orquestación y monitoreo para consistencia operativa.</li>
+      </ul>
+
+      <h3>Servicios de seguridad (AAA)</h3>
+      <ul>
+        <li><strong>Autenticación:</strong> MFA, certificados (PKI), tokens OIDC, y políticas de password robustas.</li>
+        <li><strong>Autorización:</strong> RBAC/ABAC para acceso a datos y sistemas según rol y contexto.</li>
+        <li><strong>Accounting:</strong> registros de auditoría (SIEM), trazabilidad y cumplimiento normativo.</li>
+        <li><strong>Protección perimetral:</strong> firewalls L3/L7, IDS/IPS, WAF para aplicaciones críticas.</li>
+      </ul>
+
+      <h3>Observabilidad y continuidad</h3>
+      <ul>
+        <li><strong>Monitoreo:</strong> métricas, logs y trazas distribuidas; alertas por SLA.</li>
+        <li><strong>Resiliencia:</strong> backups, DR/BCP, replicación geográfica y pruebas de recuperación periódicas.</li>
+      </ul>
+
+      <div class="grid">
+        <div>
+          <h3>Comparativo de servicios</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Función</th>
+                <th>Beneficio en teleproceso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VPN IPsec/SSL</td>
+                <td>Cifrado de extremo a extremo</td>
+                <td>Seguridad y acceso remoto confiable</td>
+              </tr>
+              <tr>
+                <td>LDAP/AD</td>
+                <td>Identidades centralizadas</td>
+                <td>Control de acceso consistente</td>
+              </tr>
+              <tr>
+                <td>QoS/Políticas</td>
+                <td>Priorizar tráfico crítico</td>
+                <td>Menor latencia en transacciones</td>
+              </tr>
+              <tr>
+                <td>SIEM</td>
+                <td>Auditoría y detección</td>
+                <td>Respuesta a incidentes más rápida</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Riesgos y mitigaciones</h3>
+          <ul>
+            <li><strong>Interrupciones WAN:</strong> <em>Mitigación:</em> enlaces redundantes y SD-WAN.</li>
+            <li><strong>Brechas de seguridad:</strong> <em>Mitigación:</em> MFA, segmentación y hardening.</li>
+            <li><strong>Congestión:</strong> <em>Mitigación:</em> QoS, shaping y capacity planning.</li>
+            <li><strong>Incompatibilidades:</strong> <em>Mitigación:</em> estándares abiertos y pruebas de integración.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="acceso">
+      <h2>🖥️ Acceso remoto</h2>
+      <p>El acceso remoto extiende el teleproceso a usuarios y administradores fuera del perímetro de red, preservando seguridad, desempeño y experiencia de uso.</p>
+
+      <h3>Modalidades principales</h3>
+      <ul>
+        <li><strong>VPN:</strong> IPsec sitio-a-sitio y SSL para acceso de usuarios; split-tunneling vs full-tunnel según políticas.</li>
+        <li><strong>Escritorio remoto:</strong> RDP (Windows) con NLA y TLS; VNC/Guacamole en ambientes heterogéneos.</li>
+        <li><strong>SSH:</strong> administración segura, túneles y reenvío de puertos; autenticación por claves y certificados.</li>
+        <li><strong>Zero Trust:</strong> acceso basado en identidad, postura del dispositivo y verificación continua.</li>
+      </ul>
+
+      <h3>Buenas prácticas</h3>
+      <ul>
+        <li><strong>Hardening:</strong> restringir superficies de ataque, actualizar servicios y deshabilitar protocolos inseguros.</li>
+        <li><strong>Gestión de credenciales:</strong> MFA, rotación de claves y vaults para secretos.</li>
+        <li><strong>Políticas de uso:</strong> perfiles por rol, horarios y geocercas; registro exhaustivo de sesiones.</li>
+        <li><strong>UX y rendimiento:</strong> gateways cercanos, compresión y optimización gráfica en RDP/VNC.</li>
+      </ul>
+
+      <h3>Integración con servicios</h3>
+      <ul>
+        <li><strong>SSO/Federación:</strong> inicio de sesión unificado en plataforma académica y sistemas internos.</li>
+        <li><strong>Proxy de aplicaciones:</strong> publicación segura de aplicaciones web internas sin exponer la red completa.</li>
+        <li><strong>MDM/EDR:</strong> asegurar dispositivos remotos, verificar postura y responder a incidentes.</li>
+      </ul>
+    </section>
+
+    <section id="ejemplos">
+      <h2>📊 Ejemplos prácticos</h2>
+
+      <h3>Universidad (campus distribuido)</h3>
+      <ul>
+        <li><strong>Red:</strong> backbone de fibra con OSPF, VLAN por facultad y Wi‑Fi 802.11ax con WPA3.</li>
+        <li><strong>Servicios:</strong> LDAP/AD para identidad, SSO con OIDC, Moodle y repositorios científicos sobre TLS.</li>
+        <li><strong>Acceso remoto:</strong> VPN SSL para estudiantes y docentes; RDP/SSH para laboratorios virtuales.</li>
+        <li><strong>QoS:</strong> prioridad a voz IP y videoclases, shaping para descargas masivas.</li>
+      </ul>
+
+      <h3>Empresa multi-sede</h3>
+      <ul>
+        <li><strong>Red:</strong> SD-WAN sobre Internet/LTE con políticas por aplicación; MPLS para sedes críticas.</li>
+        <li><strong>Servicios:</strong> ESB/API Gateway, replicación de BD y colas de eventos para inventarios.</li>
+        <li><strong>Acceso remoto:</strong> Zero Trust y MFA para teletrabajo; publicación segura de ERP/CRM.</li>
+        <li><strong>Continuidad:</strong> DR en cloud, backups y pruebas trimestrales de failover.</li>
+      </ul>
+
+      <h3>Sector público (zonas remotas)</h3>
+      <ul>
+        <li><strong>Red:</strong> PTP inalámbrico, enlaces satelitales y caching local para optimizar latencia.</li>
+        <li><strong>Servicios:</strong> sincronización diferida de BD, colas MQTT para telemetry y formularios offline-first.</li>
+        <li><strong>Acceso remoto:</strong> VPN IPsec y autenticación por certificados emitidos por PKI gubernamental.</li>
+        <li><strong>Seguridad:</strong> segmentación estricta, WAF y auditoría continua en SIEM central.</li>
+      </ul>
+    </section>
+
+    <section id="conclusiones">
+      <h2>📌 Conclusiones</h2>
+      <p>El teleproceso eficaz requiere redes dimensionadas con QoS, redundancia y segmentación, junto a servicios de datos, integración y seguridad alineados a objetivos y riesgos. El acceso remoto moderno se beneficia de VPN, RDP/SSH y enfoques Zero Trust para mantener productividad sin sacrificar protección. En contextos universitarios y empresariales, la combinación de SD‑WAN, directorios federados, monitoreo integral y políticas claras permite operar con resiliencia, trazabilidad y buen desempeño, incluso en entornos distribuidos y con conectividad variable.</p>
+      <p class="small">La adopción de estándares abiertos, pruebas de integración y planes de continuidad asegura que las soluciones se mantengan interoperables, auditables y sostenibles a largo plazo.</p>
+    </section>
+  </main>
+
+  <footer>
+    UNEFA 2025. Teleprocesos
+  </footer>
+</body>
+</html>
